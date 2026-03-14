@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZORI Restaurant &amp; Bar — PLBRA Spotlight Partner | Modern European Sushi &amp; Steak in Mid-Wilshire Los Angeles</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f9fa; --card: #ffffff; --text: #1a1a2e; --muted: #6b7280;
+    --border: #e5e7eb; --accent: #FF6600; --accent-light: #FFF4ED;
+    --navy: #1e293b; --gold: #f59e0b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  /* SCROLL PROGRESS BAR */
+  .scroll-progress { position: fixed; top: 50px; left: 0; height: 3px; background: var(--accent); z-index: 101; width: 0%; transition: none; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--navy); display: flex; align-items: center; padding: 0 28px; height: 50px; gap: 14px; }
+  .nav-logo { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: 2px; color: #EAF1FA; text-decoration: none; }
+  .nav-logo span { color: var(--accent); }
+  .nav-notice { position: absolute; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,.1); color: rgba(255,255,255,.45); font-size: 11px; font-weight: 500; padding: 4px 14px; border-radius: 4px; letter-spacing: .3px; white-space: nowrap; }
+  .nav-links { margin-left: auto; display: flex; gap: 18px; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,.5); font-size: 12px; text-decoration: none; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: #fff; }
+
+  /* HERO */
+  .hero { margin-top: 50px; position: relative; height: 480px; overflow: hidden; border-radius: 14px; }
+  .hero-img-wrap { position: absolute; inset: -60px 0; }
+  .hero-img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.35); will-change: transform; }
+  .hero-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 40px; max-width: 900px; margin: 0 auto; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; padding: 5px 12px; border-radius: 4px; margin-bottom: 14px; width: fit-content; opacity: 0; }
+  .hero-top { position: absolute; top: 20px; right: 24px; opacity: 0; }
+  .hero-logo { height: 60px; border-radius: 8px; background: #fff; padding: 6px 12px; }
+  .hero-overlay h1 { color: #fff; font-size: 52px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.05; margin-bottom: 10px; overflow: hidden; }
+  .hero-overlay h1 .char { display: inline-block; opacity: 0; transform: translateY(100%); }
+  .hero-overlay .hero-sub { color: rgba(255,255,255,.75); font-size: 16px; line-height: 1.6; max-width: 540px; opacity: 0; }
+  .hero-overlay .hero-cuisine { color: rgba(255,255,255,.45); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-top: 12px; opacity: 0; }
+
+  /* LAYOUT */
+  .main { max-width: 900px; margin: 0 auto; padding: 28px 24px; }
+
+  /* DEAL BANNER */
+  .deal-banner { background: linear-gradient(135deg, var(--accent), #e55b00); border-radius: 12px; padding: 24px 28px; color: #fff; display: flex; align-items: center; gap: 20px; margin-bottom: 28px; }
+  .deal-icon { font-size: 36px; flex-shrink: 0; }
+  .deal-text h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .deal-text p { font-size: 13px; opacity: .85; line-height: 1.4; }
+  .deal-tag { margin-left: auto; background: rgba(255,255,255,.2); font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: .8px; flex-shrink: 0; }
+
+  /* QUICK INFO BAR */
+  .info-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 28px; }
+  .info-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; transition: transform .3s, box-shadow .3s; }
+  .info-item:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .info-item .icon { font-size: 20px; margin-bottom: 4px; }
+  .info-item .label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; font-weight: 600; }
+  .info-item .value { font-size: 13px; font-weight: 700; margin-top: 2px; line-height: 1.3; }
+
+  /* TWO COL LAYOUT */
+  .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; margin-bottom: 28px; }
+  .two-col.reverse { grid-template-columns: 1fr 1.3fr; }
+
+  /* STORY */
+  .story-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .story-card .section-label { font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 6px; }
+  .story-card h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 10px; }
+  .story-card p { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 10px; }
+  .story-card p:last-child { margin-bottom: 0; }
+  .story-card .highlight { background: var(--accent-light); border-left: 3px solid var(--accent); padding: 12px 14px; border-radius: 0 6px 6px 0; margin: 14px 0; font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.5; }
+
+  /* PHOTO CARDS */
+  .photo-card { border-radius: 12px; overflow: hidden; position: relative; min-height: 220px; }
+  .photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.23,1,.32,1); }
+  .photo-card:hover img { transform: scale(1.05); }
+  .photo-card .caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,.7)); padding: 14px; color: #fff; font-size: 12px; font-weight: 500; }
+
+  /* GALLERY */
+  .gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .gallery .photo-card { min-height: 200px; }
+
+  /* IMAGE REVEAL WRAPPER */
+  .img-reveal { overflow: hidden; border-radius: 12px; }
+  .img-reveal img { will-change: transform; }
+
+  /* MAP SECTION */
+  .map-section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 28px; }
+  .map-frame { width: 100%; height: 260px; border: none; display: block; }
+  .map-info { padding: 16px 20px; display: flex; align-items: center; gap: 16px; }
+  .map-info .address { flex: 1; }
+  .map-info .address h3 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .map-info .address p { font-size: 12px; color: var(--muted); }
+  .map-btn { background: var(--navy); color: #fff; font-size: 12px; font-weight: 600; padding: 8px 16px; border-radius: 6px; text-decoration: none; transition: background .2s, transform .2s; }
+  .map-btn:hover { background: #2d3a4f; transform: translateY(-1px); }
+
+  /* BLOG PREVIEW */
+  .blog-section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  .blog-section .section-label { font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 6px; }
+  .blog-section h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 14px; }
+  .blog-preview { padding-left: 0; }
+  .blog-preview .blog-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+  .blog-preview .blog-date { font-size: 11px; color: var(--muted); margin-bottom: 14px; }
+  .blog-preview p { font-size: 13.5px; color: #444; line-height: 1.8; margin-bottom: 12px; }
+  .blog-preview .read-more { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+  .blog-preview .read-more:hover { text-decoration: underline; }
+
+  /* REVIEW QUOTES */
+  .review-block { margin: 20px 0; }
+  .review-quote { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 10px; position: relative; }
+  .review-quote::before { content: '\201C'; position: absolute; top: 6px; left: 12px; font-size: 32px; color: var(--accent); opacity: .3; font-family: Georgia, serif; line-height: 1; }
+  .review-quote p { font-size: 13px; color: var(--text); line-height: 1.6; padding-left: 20px; font-style: italic; }
+  .review-quote .reviewer { font-size: 11px; color: var(--muted); font-style: normal; margin-top: 6px; padding-left: 20px; font-weight: 600; }
+  .review-stars { color: var(--gold); font-size: 12px; letter-spacing: 1px; }
+
+  /* BLOG IMAGE */
+  .blog-img { border-radius: 10px; overflow: hidden; margin: 16px 0; }
+  .blog-img img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.23,1,.32,1); }
+  .blog-img:hover img { transform: scale(1.03); }
+
+  /* HOURS TABLE */
+  .hours-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .hours-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .hours-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f3f4f6; font-size: 13px; }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row .day { font-weight: 600; }
+  .hours-row .time { color: var(--muted); }
+  .hours-row .closed { color: #ef4444; font-weight: 600; }
+
+  /* CONTACT ROW */
+  .contact-row { display: flex; gap: 10px; margin-top: 14px; }
+  .contact-pill { display: flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 500; color: var(--text); text-decoration: none; transition: border-color .2s, transform .2s; }
+  .contact-pill:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+  /* NEWSLETTER PREVIEW */
+  .nl-preview { background: var(--navy); border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  .nl-preview .section-label { font-size: 10px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 4px; }
+  .nl-preview h2 { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+  .nl-preview > p { font-size: 12px; color: rgba(255,255,255,.4); margin-bottom: 16px; }
+  .nl-mock { background: #fff; border-radius: 8px; padding: 20px; max-width: 420px; margin: 0 auto; }
+  .nl-hdr { text-align: center; padding-bottom: 10px; border-bottom: 2px solid var(--accent); margin-bottom: 10px; }
+  .nl-hdr .logo { font-size: 16px; font-weight: 800; color: var(--accent); }
+  .nl-hdr .date { font-size: 10px; color: var(--muted); }
+  .nl-label { font-size: 9px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+  .nl-biz { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .nl-text { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+  .nl-deal { background: var(--accent-light); color: #c2410c; font-weight: 700; font-size: 12px; padding: 8px 14px; border-radius: 6px; text-align: center; border: 1px solid #ffd4b3; }
+
+  /* BACK LINK */
+  .back-bar { max-width: 900px; margin: 0 auto; padding: 60px 24px 6px; }
+  .back-link { font-size: 12px; color: var(--accent); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+  .back-link:hover { text-decoration: underline; }
+
+  /* FOOTER */
+  .footer { max-width: 900px; margin: 0 auto; padding: 16px 24px 32px; text-align: center; border-top: 1px solid var(--border); }
+  .footer p { font-size: 11px; color: var(--muted); }
+
+  /* GSAP INITIAL STATES */
+  .gs-fade { opacity: 0; transform: translateY(30px); }
+  .gs-fade-left { opacity: 0; transform: translateX(-40px); }
+  .gs-fade-right { opacity: 0; transform: translateX(40px); }
+  .gs-scale { opacity: 0; transform: scale(0.9); }
+  .gs-clip { clip-path: inset(0 100% 0 0); }
+
+  @media (max-width: 768px) {
+    .hero { height: 360px; }
+    .hero-overlay h1 { font-size: 34px; }
+    .hero-logo { height: 44px; }
+    .info-bar { grid-template-columns: 1fr 1fr; }
+    .two-col, .two-col.reverse { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; }
+    .deal-banner { flex-direction: column; text-align: center; }
+    .deal-tag { margin-left: 0; }
+    .contact-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SCROLL PROGRESS BAR -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav>
+  <a href="#" class="nav-logo">PLB<span>R</span>A</a>
+  <span class="nav-notice">Preview Only — Some features may not be functional</span>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Member Deals</a>
+    <a href="#">Blog</a>
+    <a href="#">Join</a>
+  </div>
+</nav>
+
+<!-- BACK LINK -->
+<div class="back-bar">
+  <a class="back-link" href="#">&#8592; Back to Member Deals</a>
+</div>
+
+<!-- HERO -->
+<div class="main" style="padding-top:0;">
+  <div class="hero" id="hero">
+    <div class="hero-img-wrap" id="heroImgWrap">
+      <img class="hero-img" src="photo5-exterior.jpg" alt="ZORI Restaurant and Bar dramatic food spread hero shot with wine, sushi, and filet on dark table in Mid-Wilshire Los Angeles">
+    </div>
+    <div class="hero-top" id="heroLogo">
+      <img class="hero-logo" src="logo.svg" alt="ZORI Gastrobar gold vector logo">
+    </div>
+    <div class="hero-overlay">
+      <div class="hero-badge" id="heroBadge">&#9733; Spotlight Partner</div>
+      <h1 id="heroTitle">ZORI Restaurant &amp; Bar</h1>
+      <div class="hero-sub" id="heroSub">The only spot in LA combining European fine dining, sushi, and steak with Ukrainian &amp; Armenian influences &mdash; plus a dinner-to-nightlife vibe with live music and DJs. Now with an exclusive deal for PLBRA members.</div>
+      <div class="hero-cuisine" id="heroCuisine">Modern European &middot; Sushi &middot; Steak &middot; Mid-Wilshire, LA &middot; #265 of 41,207 LA Restaurants</div>
+    </div>
+  </div>
+</div>
+
+<!-- DEAL BANNER -->
+<!-- DEAL IS PLACEHOLDER — confirm with business -->
+<div class="main" style="padding-top:0;">
+  <div class="deal-banner gs-fade-left" id="dealBanner">
+    <div class="deal-icon">&#x1F377;</div>
+    <div class="deal-text">
+      <h3>Complimentary Appetizer with Any Dinner Entr&eacute;e</h3>
+      <p>Show your PLBRA membership at the door. Valid Thursday&ndash;Sunday for dine-in. One per table per visit.</p>
+    </div>
+    <div class="deal-tag">Members Only</div>
+  </div>
+</div>
+
+<!-- QUICK INFO -->
+<div class="main" style="padding-top:0;">
+  <div class="info-bar" id="infoBar">
+    <div class="info-item gs-fade">
+      <div class="icon">&#x1F4CD;</div>
+      <div class="label">Location</div>
+      <div class="value">Mid-Wilshire, LA</div>
+    </div>
+    <div class="info-item gs-fade">
+      <div class="icon">&#x1F697;</div>
+      <div class="label">From PLB</div>
+      <div class="value">~8 min drive</div>
+    </div>
+    <div class="info-item gs-fade">
+      <div class="icon">&#x2B50;</div>
+      <div class="label">Google Rating</div>
+      <div class="value"><span class="counter" data-target="4.5">0</span> &middot; <span class="counter" data-target="282">0</span> reviews</div>
+    </div>
+    <div class="info-item gs-fade">
+      <div class="icon">&#x1F4B0;</div>
+      <div class="label">Price Range</div>
+      <div class="value">$31&ndash;50/person</div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY + PHOTO -->
+<div class="main" style="padding-top:0;">
+  <div class="two-col" id="storySection">
+    <div class="story-card gs-fade-left">
+      <div class="section-label">Their Story</div>
+      <h2>Where Europe Meets Japan &mdash; With a Ukrainian &amp; Armenian Soul</h2>
+      <p>ZORI Restaurant &amp; Bar is a one-of-a-kind dining concept on West 3rd Street that defies easy categorization. Part European fine dining, part sushi bar, part steakhouse, the kitchen draws deeply from Ukrainian and Armenian culinary traditions to create something you genuinely can't find anywhere else in Los Angeles. The result is a menu where Hamachi Crudo sits next to borscht, where Miso Black Cod shares a page with syrnyky, and where wagyu burgers are served alongside Armenian dolma.</p>
+      <p>The ambiance matches the menu's ambition. Velvet chairs, moody lighting, and an elegantly curated dining room set the stage for an experience that transitions seamlessly from dinner into nightlife. Thursday and Sunday evenings feature live music, while Friday and Saturday bring DJs that keep the energy going well past midnight.</p>
+      <div class="highlight">"Ranked #265 of 41,207 restaurants in Los Angeles &mdash; ZORI is the rare spot where you can have world-class sushi, a perfectly cooked steak, and authentic Eastern European dishes all in one sitting."</div>
+      <p>Open Thursday through Sunday only, ZORI feels like a reward for those who know about it. Sunday brunch from 11 AM to 4 PM has become a local favorite, and the dinner-to-nightlife atmosphere on weekends makes it a complete evening out &mdash; no second venue required.</p>
+    </div>
+    <div class="photo-card img-reveal gs-clip" id="storyPhoto">
+      <img src="photo4-interior.jpg" alt="ZORI Restaurant and Bar dining table spread with velvet chairs, dishes, and cocktail in elegant Mid-Wilshire Los Angeles interior">
+      <div class="caption">Elegant dining room &amp; curated table spread</div>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTO GALLERY -->
+<div class="main" style="padding-top:0;">
+  <div class="gallery" id="gallery">
+    <div class="photo-card gs-scale">
+      <img src="photo1-food-hamachi.jpg" alt="Hamachi crudo sashimi with server in ZORI apron at ZORI Restaurant and Bar Mid-Wilshire Los Angeles">
+      <div class="caption">Hamachi Crudo &mdash; $28</div>
+    </div>
+    <div class="photo-card gs-scale">
+      <img src="photo2-food-steak.jpg" alt="Grilled lamb chops with potatoes and corn at ZORI Restaurant and Bar Los Angeles">
+      <div class="caption">Lamb Chops &mdash; $49</div>
+    </div>
+    <div class="photo-card gs-scale">
+      <img src="photo3-food-cocktail.jpg" alt="Signature cocktail served in wooden treasure chest at ZORI Restaurant and Bar Los Angeles">
+      <div class="caption">Signature cocktail presentation</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAP -->
+<div class="main" style="padding-top:0;">
+  <div class="map-section gs-fade" id="mapSection">
+    <iframe class="map-frame" src="https://www.google.com/maps?q=ZORI+Restaurant+Bar+7910+W+3rd+St+Los+Angeles+CA+90048&output=embed" allowfullscreen loading="lazy"></iframe>
+    <div class="map-info">
+      <div class="address">
+        <h3>7910 W 3rd St, Los Angeles, CA 90048</h3>
+        <p>Mid-Wilshire &middot; West 3rd Street</p>
+      </div>
+      <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=ZORI+Restaurant+Bar+7910+W+3rd+St+Los+Angeles+CA+90048" target="_blank">Get Directions</a>
+    </div>
+  </div>
+</div>
+
+<!-- HOURS + CONTACT -->
+<div class="main" style="padding-top:0;">
+  <div class="two-col reverse" id="hoursSection">
+    <div class="hours-card gs-fade-left">
+      <h3>Hours</h3>
+      <div class="hours-row"><span class="day">Monday</span><span class="closed">CLOSED</span></div>
+      <div class="hours-row"><span class="day">Tuesday</span><span class="closed">CLOSED</span></div>
+      <div class="hours-row"><span class="day">Wednesday</span><span class="closed">CLOSED</span></div>
+      <div class="hours-row"><span class="day">Thursday</span><span class="time">5:00 PM &ndash; 12:00 AM</span></div>
+      <div class="hours-row"><span class="day">Friday</span><span class="time">5:00 PM &ndash; 2:00 AM</span></div>
+      <div class="hours-row"><span class="day">Saturday</span><span class="time">5:00 PM &ndash; 2:00 AM</span></div>
+      <div class="hours-row"><span class="day">Sunday</span><span class="time">11:00 AM &ndash; 12:00 AM (Brunch 11&ndash;4)</span></div>
+      <div class="contact-row">
+        <a class="contact-pill" href="tel:+13234330303">&#x1F4DE; (323) 433-0303</a>
+        <a class="contact-pill" href="https://zorigastrobar.com" target="_blank">&#x1F310; zorigastrobar.com</a>
+        <a class="contact-pill" href="https://instagram.com/zori.restaurant.bar" target="_blank">&#x1F4F7; @zori.restaurant.bar</a>
+      </div>
+    </div>
+    <div class="photo-card img-reveal gs-clip">
+      <img src="photo1-food-hamachi.jpg" alt="Hamachi crudo sashimi plating at ZORI Restaurant and Bar Mid-Wilshire Los Angeles">
+      <div class="caption">Fresh sashimi &mdash; the ZORI experience</div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG ARTICLE -->
+<div class="main" style="padding-top:0;">
+  <div class="blog-section gs-fade" id="blogSection">
+    <div class="section-label">From the PLBRA Blog</div>
+    <h2>Featured Article</h2>
+    <div class="blog-preview">
+      <div class="blog-title">ZORI Restaurant &amp; Bar: The Multicultural Dining Experience You Won't Find Anywhere Else Near Park La Brea</div>
+      <div class="blog-date">March 2026 &middot; 5 min read</div>
+
+      <p>Park La Brea residents, there's a restaurant just eight minutes west on 3rd Street that's doing something no one else in Los Angeles is doing. ZORI Restaurant &amp; Bar combines European fine dining, fresh sushi, premium steaks, and authentic Ukrainian and Armenian dishes under one roof &mdash; and pulls it off with the kind of confidence that's earned it a ranking of #265 out of 41,207 restaurants in LA. If you haven't been yet, it's time.</p>
+
+      <div class="blog-img">
+        <img src="photo4-interior.jpg" alt="ZORI Restaurant and Bar elegant dining table with velvet chairs and curated dish spread — best European sushi steakhouse near Park La Brea Los Angeles">
+      </div>
+
+      <p>What makes ZORI special isn't just the breadth of the menu &mdash; it's the seamless way these traditions blend together. The kitchen treats every dish with equal care, whether it's a delicate Hamachi Crudo, a hearty bowl of borscht, or perfectly grilled lamb chops. Ukrainian syrnyky and Armenian dolma sit alongside Miso Black Cod, and it all makes sense in the elegant, moody dining room. But ZORI isn't just a restaurant. Thursday and Sunday bring live music, and Friday and Saturday nights feature DJs that transform the space into a proper nightlife destination. Dinner flows into drinks, and you never need to leave for a second venue.</p>
+
+      <div class="review-block" id="reviewBlock">
+        <div class="review-quote gs-fade-left">
+          <p>The food, drinks, and ambiance are outstanding. The sushi is fresh and the steaks are cooked to perfection. This place is a hidden gem on 3rd Street.</p>
+          <div class="reviewer"><span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &mdash; Yelp Reviewer</div>
+        </div>
+        <div class="review-quote gs-fade-left">
+          <p>ZORI is hands down one of the best dining experiences in LA. The Hamachi Crudo is a must-order and the lamb chops are incredible.</p>
+          <div class="reviewer"><span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &mdash; OpenTable Diner</div>
+        </div>
+        <div class="review-quote gs-fade-left">
+          <p>Amazing atmosphere with great live music. The borscht was authentic and the wagyu burger was one of the best I've ever had. Will definitely be back.</p>
+          <div class="reviewer"><span class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> &mdash; Google Reviewer</div>
+        </div>
+      </div>
+
+      <p>If it's your first visit, start with the Hamachi Crudo ($28) &mdash; it's the dish reviewers mention most, and for good reason. The Lamb Chops ($49) are a showstopper, and the Wagyu Burger ($28) is one of the best in the city according to regulars. Don't skip the borscht &mdash; it's the kind of authentic Eastern European cooking that's almost impossible to find at this level in LA. For Sunday brunch, arrive early; the 11 AM&ndash;4 PM window fills up fast.</p>
+
+      <div class="blog-img">
+        <img src="photo2-food-steak.jpg" alt="Grilled lamb chops with potatoes and corn at ZORI Restaurant and Bar — best steaks and European dining near Park La Brea Los Angeles">
+      </div>
+
+      <p>ZORI is about an eight-minute drive west from Park La Brea on 3rd Street, at 7910 W 3rd St. They're open Thursday through Sunday only, so plan ahead. Reservations on OpenTable are recommended, especially for weekend dinner. PLBRA members get a complimentary appetizer with any dinner entr&eacute;e &mdash; just show your membership at the door.</p>
+
+      <a class="read-more" href="#">Read the full article &#8594;</a>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER PREVIEW -->
+<div class="main" style="padding-top:0;">
+  <div class="nl-preview gs-fade" id="nlSection">
+    <div class="section-label">Newsletter Feature</div>
+    <h2>How It Looks in Our Email</h2>
+    <p>This is how ZORI Restaurant &amp; Bar appears in the PLBRA newsletter sent to 1,100+ subscribers.</p>
+    <div class="nl-mock gs-scale" id="nlMock">
+      <div class="nl-hdr"><div class="logo">PLBRA</div><div class="date">Weekly Newsletter &middot; March 2026</div></div>
+      <div class="nl-label">Partner Spotlight</div>
+      <div class="nl-biz">ZORI Restaurant &amp; Bar</div>
+      <div class="nl-text">The only LA restaurant combining European fine dining, sushi, and steak with Ukrainian &amp; Armenian influences. Live music, DJs, and a dinner-to-nightlife atmosphere just 8 minutes from PLB. PLBRA members get a little something extra.</div>
+      <div class="nl-deal">&#x1F377; Complimentary Appetizer with Any Dinner Entr&eacute;e</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<div class="main" style="padding-top:0;">
+  <div class="deal-banner gs-fade" id="ctaBanner" style="background: var(--navy);">
+    <div class="deal-icon">&#x1F37D;&#xFE0F;</div>
+    <div class="deal-text">
+      <h3>Don't Forget Your PLBRA Membership</h3>
+      <p>Show your membership email, card, or screenshot at the door to get your deal. Not a member yet?</p>
+    </div>
+    <a href="#" style="background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 6px; text-decoration: none; flex-shrink: 0;">Join PLBRA &#8594;</a>
+  </div>
+</div>
+
+<div class="footer"><p>&copy; 2026 Park La Brea Residents Association &middot; Los Angeles, CA</p></div>
+
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// ===== SCROLL PROGRESS BAR =====
+gsap.to("#scrollProgress", {
+  width: "100%",
+  ease: "none",
+  scrollTrigger: {
+    trigger: document.body,
+    start: "top top",
+    end: "bottom bottom",
+    scrub: 0.3
+  }
+});
+
+// ===== HERO ANIMATIONS =====
+const title = document.getElementById("heroTitle");
+const text = title.textContent;
+title.innerHTML = text.split("").map(c =>
+  c === " " ? " " : `<span class="char">${c}</span>`
+).join("");
+
+const heroTL = gsap.timeline({ delay: 0.3 });
+heroTL
+  .to(".char", {
+    opacity: 1,
+    y: 0,
+    duration: 0.6,
+    stagger: 0.05,
+    ease: "back.out(1.7)"
+  })
+  .to("#heroBadge", {
+    opacity: 1,
+    y: 0,
+    duration: 0.5,
+    ease: "power2.out"
+  }, "-=0.3")
+  .to("#heroSub", {
+    opacity: 1,
+    y: 0,
+    duration: 0.6,
+    ease: "power2.out"
+  }, "-=0.2")
+  .to("#heroCuisine", {
+    opacity: 1,
+    y: 0,
+    duration: 0.5,
+    ease: "power2.out"
+  }, "-=0.3")
+  .to("#heroLogo", {
+    opacity: 1,
+    y: 0,
+    duration: 0.6,
+    ease: "power3.out"
+  }, "-=0.5");
+
+// Hero parallax
+gsap.to("#heroImgWrap", {
+  y: 80,
+  ease: "none",
+  scrollTrigger: {
+    trigger: "#hero",
+    start: "top top",
+    end: "bottom top",
+    scrub: true
+  }
+});
+
+// ===== DEAL BANNER =====
+gsap.to("#dealBanner", {
+  opacity: 1,
+  x: 0,
+  duration: 0.8,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: "#dealBanner",
+    start: "top 85%",
+    toggleActions: "play none none none"
+  }
+});
+
+// ===== INFO BAR =====
+gsap.to("#infoBar .info-item", {
+  opacity: 1,
+  y: 0,
+  duration: 0.5,
+  stagger: 0.12,
+  ease: "power2.out",
+  scrollTrigger: {
+    trigger: "#infoBar",
+    start: "top 85%",
+    toggleActions: "play none none none"
+  }
+});
+
+// ===== COUNTER ANIMATION =====
+document.querySelectorAll(".counter").forEach(el => {
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || "";
+  const isDecimal = target % 1 !== 0;
+
+  ScrollTrigger.create({
+    trigger: el,
+    start: "top 85%",
+    onEnter: () => {
+      gsap.to(el, {
+        duration: 1.5,
+        ease: "power2.out",
+        onUpdate: function() {
+          const progress = this.progress();
+          const current = target * progress;
+          el.textContent = isDecimal
+            ? current.toFixed(1) + suffix
+            : Math.floor(current).toLocaleString() + suffix;
+        }
+      });
+    },
+    once: true
+  });
+});
+
+// ===== STORY SECTION =====
+gsap.to("#storySection .story-card", {
+  opacity: 1,
+  x: 0,
+  duration: 0.8,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: "#storySection",
+    start: "top 80%",
+    toggleActions: "play none none none"
+  }
+});
+
+gsap.to("#storyPhoto", {
+  clipPath: "inset(0 0% 0 0)",
+  duration: 1,
+  ease: "power3.inOut",
+  scrollTrigger: {
+    trigger: "#storySection",
+    start: "top 75%",
+    toggleActions: "play none none none"
+  }
+});
+
+// ===== GALLERY =====
+gsap.to("#gallery .photo-card", {
+  opacity: 1,
+  scale: 1,
+  duration: 0.6,
+  stagger: 0.15,
+  ease: "back.out(1.4)",
+  scrollTrigger: {
+    trigger: "#gallery",
+    start: "top 80%",
+    toggleActions: "play none none none"
+  }
+});
+
+// ===== MAP =====
+gsap.to("#mapSection", {
+  opacity: 1,
+  y: 0,
+  duration: 0.7,
+  ease: "power2.out",
+  scrollTrigger: {
+    trigger: "#mapSection",
+    start: "top 82%",
+    toggleActions: "play none none none"
+  }
+});
+
+// ===== HOURS SECTION =====
+gsap.to("#hoursSection .hours-card", {
+  opacity: 1,
+  x: 0,
+  duration: 0.7,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: "#hoursSection",
+    start: "top 80%",
+    toggleActions: "play none none none"
+  }
+});
+
+gsap.to("#hoursSection .gs-clip", {
+  clipPath: "inset(0 0% 0 0)",
+  duration: 1,
+  ease: "power3.inOut",
+  scrollTrigger: {
+    trigger: "#hoursSection",
+    start: "top 75%",
+    toggleActions: "play none none none"
+  }
+});
+
+// ===== BLOG =====
+gsap.to("#blogSection", {
+  opacity: 1,
+  y: 0,
+  duration: 0.7,
+  ease: "power2.out",
+  scrollTrigger: {
+    trigger: "#blogSection",
+    start: "top 82%",
+    toggleActions: "play none none none"
+  }
+});
+
+// ===== REVIEW QUOTES =====
+gsap.to("#reviewBlock .review-quote", {
+  opacity: 1,
+  x: 0,
+  duration: 0.6,
+  stagger: 0.2,
+  ease: "power3.out",
+  scrollTrigger: {
+    trigger: "#reviewBlock",
+    start: "top 82%",
+    toggleActions: "play none none none"
+  }
+});
+
+// ===== NEWSLETTER =====
+gsap.to("#nlSection", {
+  opacity: 1,
+  y: 0,
+  duration: 0.6,
+  ease: "power2.out",
+  scrollTrigger: {
+    trigger: "#nlSection",
+    start: "top 82%",
+    toggleActions: "play none none none"
+  }
+});
+
+gsap.to("#nlMock", {
+  opacity: 1,
+  scale: 1,
+  duration: 0.7,
+  delay: 0.3,
+  ease: "back.out(1.5)",
+  scrollTrigger: {
+    trigger: "#nlMock",
+    start: "top 85%",
+    toggleActions: "play none none none"
+  }
+});
+
+// ===== CTA BANNER =====
+gsap.to("#ctaBanner", {
+  opacity: 1,
+  y: 0,
+  duration: 0.7,
+  ease: "power2.out",
+  scrollTrigger: {
+    trigger: "#ctaBanner",
+    start: "top 85%",
+    toggleActions: "play none none none"
+  }
+});
+
+// ===== HOURS ROWS =====
+gsap.from("#hoursSection .hours-row", {
+  opacity: 0,
+  x: -15,
+  duration: 0.3,
+  stagger: 0.08,
+  ease: "power2.out",
+  scrollTrigger: {
+    trigger: "#hoursSection .hours-card",
+    start: "top 78%",
+    toggleActions: "play none none none"
+  }
+});
+</script>
+
+</body>
+</html>
